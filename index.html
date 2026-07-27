@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProspectFinder - Trouvez vos futurs clients</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-crosshairs"></i>
+                <span>ProspectFinder</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-search"></i>
+                    <span>Recherche</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-results">
+                    <i class="fas fa-list"></i>
+                    <span>Résultats</span>
+                    <span class="badge" id="results-count">0</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-favorites">
+                    <i class="fas fa-star"></i>
+                    <span>Favoris</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Outil de prospection</p>
+                <p class="version">v1.0</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-title">
+                    <h1>Trouvez vos prospects</h1>
+                    <p>Identifiez les entreprises locales ayant besoin d'un site web</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" id="btn-export" disabled>
+                        <i class="fas fa-download"></i>
+                        Exporter CSV
+                    </button>
+                </div>
+            </header>
+
+            <!-- Search Form -->
+            <section class="search-section">
+                <div class="search-card">
+                    <h2><i class="fas fa-filter"></i> Paramètres de recherche</h2>
+
+                    <form id="search-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="niche">
+                                    <i class="fas fa-briefcase"></i>
+                                    Niche / Secteur d'activité *
+                                </label>
+                                <select id="niche" required>
+                                    <option value="">Sélectionnez une niche</option>
+                                    <optgroup label="Artisanat & BTP">
+                                        <option value="plumber">Plombier</option>
+                                        <option value="electrician">Électricien</option>
+                                        <option value="painter">Peintre en bâtiment</option>
+                                        <option value="carpenter">Menuisier / Charpentier</option>
+                                        <option value="locksmith">Serrurier</option>
+                                        <option value="roofer">Couvreur</option>
+                                        <option value="mason">Maçon</option>
+                                        <option value="general_contractor">Entreprise de rénovation</option>
+                                    </optgroup>
+                                    <optgroup label="Services à la personne">
+                                        <option value="hair_salon">Coiffeur</option>
+                                        <option value="beauty_salon">Institut de beauté</option>
+                                        <option value="spa">Spa / Bien-être</option>
+                                        <option value="physiotherapist">Kinésithérapeute</option>
+                                        <option value="dentist">Dentiste</option>
+                                        <option value="veterinary_care">Vétérinaire</option>
+                                    </optgroup>
+                                    <optgroup label="Restauration & Alimentation">
+                                        <option value="restaurant">Restaurant</option>
+                                        <option value="cafe">Café / Salon de thé</option>
+                                        <option value="bakery">Boulangerie / Pâtisserie</option>
+                                        <option value="butcher">Boucherie</option>
+                                        <option value="florist">Fleuriste</option>
+                                    </optgroup>
+                                    <optgroup label="Commerce de proximité">
+                                        <option value="store">Commerce de détail</option>
+                                        <option value="jewelry_store">Bijouterie</option>
+                                        <option value="clothing_store">Boutique de vêtements</option>
+                                        <option value="furniture_store">Magasin de meubles</option>
+                                        <option value="pet_store">Animalerie</option>
+                                    </optgroup>
+                                    <optgroup label="Services professionnels">
+                                        <option value="lawyer">Avocat</option>
+                                        <option value="accountant">Comptable</option>
+                                        <option value="real_estate_agency">Agence immobilière</option>
+                                        <option value="insurance_agency">Assurance</option>
+                                        <option value="travel_agency">Agence de voyage</option>
+                                    </optgroup>
+                                    <optgroup label="Auto & Transport">
+                                        <option value="car_repair">Garage automobile</option>
+                                        <option value="car_dealer">Concessionnaire</option>
+                                        <option value="car_wash">Station de lavage</option>
+                                        <option value="moving_company">Déménagement</option>
+                                    </optgroup>
+                                </select>
+                                <small class="form-hint">La niche est obligatoire pour des résultats pertinents</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Ville ou Village *
+                                </label>
+                                <input type="text" id="location" placeholder="Ex: Lyon, Annecy, Chambéry..." required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="radius">
+                                    <i class="fas fa-circle-notch"></i>
+                                    Rayon de recherche
+                                </label>
+                                <div class="range-container">
+                                    <input type="range" id="radius" min="1" max="50" value="10">
+                                    <span class="range-value"><span id="radius-value">10</span> km</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="max-results">
+                                    <i class="fas fa-list-ol"></i>
+                                    Nombre max de résultats
+                                </label>
+                                <select id="max-results">
+                                    <option value="20">20 résultats</option>
+                                    <option value="40" selected>40 résultats</option>
+                                    <option value="60">60 résultats</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group-checkbox">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="email-required">
+                                <span class="checkbox-custom"></span>
+                                <span class="checkbox-text">
+                                    <i class="fas fa-envelope"></i>
+                                    Uniquement les prospects avec adresse email
+                                </span>
+                            </label>
+                            <small class="form-hint">Limite la recherche aux établissements dont l'email est disponible</small>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-search"></i>
+                                Lancer la recherche
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- API Key Notice -->
+                <div class="api-notice" id="api-notice">
+                    <div class="notice-content">
+                        <i class="fas fa-key"></i>
+                        <div>
+                            <h4>Configuration requise</h4>
+                            <p>Pour utiliser cet outil, vous devez configurer une clé API Google Places.</p>
+                            <button class="btn btn-small" id="btn-config-api">Configurer</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="results-section" style="display: none;">
+                <div class="results-header">
+                    <h2><i class="fas fa-users"></i> Prospects trouvés</h2>
+                    <div class="results-stats">
+                        <span class="stat hot"><i class="fas fa-fire"></i> <span id="stat-hot">0</span> Chauds</span>
+                        <span class="stat warm"><i class="fas fa-sun"></i> <span id="stat-warm">0</span> Tièdes</span>
+                        <span class="stat cold"><i class="fas fa-snowflake"></i> <span id="stat-cold">0</span> Froids</span>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="results-filters">
+                    <button class="filter-btn active" data-filter="all">Tous</button>
+                    <button class="filter-btn" data-filter="hot">
+                        <i class="fas fa-fire"></i> Chauds
+                    </button>
+                    <button class="filter-btn" data-filter="warm">
+                        <i class="fas fa-sun"></i> Tièdes
+                    </button>
+                    <button class="filter-btn" data-filter="cold">
+                        <i class="fas fa-snowflake"></i> Froids
+                    </button>
+                </div>
+
+                <!-- Results Grid -->
+                <div class="results-grid" id="results-grid">
+                    <!-- Results will be injected here -->
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-state" id="loading-state" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Recherche en cours...</p>
+                    <p class="loading-detail">Analyse des prospects potentiels</p>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h3>Aucun résultat</h3>
+                    <p>Essayez d'élargir votre rayon de recherche ou de changer de niche.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modal Configuration API -->
+        <div class="modal" id="modal-api">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-cog"></i> Configuration API</h3>
+                    <button class="modal-close" id="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>Pour utiliser cet outil, vous avez besoin d'une clé API Google Places.</p>
+
+                    <div class="steps">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <div>
+                                <strong>Créez un projet Google Cloud</strong>
+                                <p>Rendez-vous sur <a href="https://console.cloud.google.com" target="_blank">Google Cloud Console</a></p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <div>
+                                <strong>Activez l'API Places</strong>
+                                <p>Dans "APIs & Services", activez "Places API"</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <div>
+                                <strong>Créez une clé API</strong>
+                                <p>Dans "Credentials", créez une nouvelle clé API</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="api-key">Votre clé API Google Places</label>
+                        <input type="text" id="api-key" placeholder="AIzaSy...">
+                    </div>
+
+                    <div class="info-box">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Google offre 200$ de crédit gratuit par mois, ce qui permet environ 10 000 recherches.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" id="btn-cancel-api">Annuler</button>
+                    <button class="btn btn-primary" id="btn-save-api">Enregistrer</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Détail Prospect -->
+        <div class="modal" id="modal-detail">
+            <div class="modal-overlay"></div>
+            <div class="modal-content modal-large">
+                <div class="modal-header">
+                    <h3 id="detail-name">Nom du prospect</h3>
+                    <button class="modal-close" id="detail-close">&times;</button>
+                </div>
+                <div class="modal-body" id="detail-body">
+                    <!-- Content injected by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Génération de Site -->
+        <div class="modal" id="modal-site-generator">
+            <div class="modal-overlay"></div>
+            <div class="modal-content modal-large">
+                <div class="modal-header">
+                    <h3><i class="fas fa-code"></i> Générer le site - <span id="site-gen-prospect-name"></span></h3>
+                    <button class="modal-close" id="site-gen-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="site-gen-form">
+                        <!-- Type de brief -->
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-clipboard-list"></i>
+                                Type de brief
+                            </label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="brief-type" value="complete" checked>
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-text">Cahier des charges complet</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="brief-type" value="notes">
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-text">Notes de RDV</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="brief-type" value="vague">
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-text">Idee vague / premier test</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Stack technique -->
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-layer-group"></i>
+                                Stack technique
+                            </label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="stack-type" value="static" checked>
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-text">
+                                        <strong>HTML/CSS/JS</strong>
+                                        <small>Site statique simple, pas de mise a jour frequente</small>
+                                    </span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="stack-type" value="wordpress">
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-text">
+                                        <strong>WordPress (theme custom)</strong>
+                                        <small>Site evolutif, client autonome pour les mises a jour</small>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Brief client -->
+                        <div class="form-group">
+                            <label for="client-brief">
+                                <i class="fas fa-file-alt"></i>
+                                Brief client
+                            </label>
+                            <textarea
+                                id="client-brief"
+                                placeholder="Collez ici le cahier des charges, vos notes de RDV, ou decrivez le besoin du client...
+
+Exemples d'informations utiles :
+- Pages souhaitees (Accueil, Services, Contact...)
+- Style / ton voulu (moderne, classique, colore...)
+- Fonctionnalites specifiques (formulaire, galerie, reservation...)
+- Contraintes particulieres
+- References de sites aimes par le client"
+                                rows="10"
+                            ></textarea>
+                        </div>
+
+                        <!-- Options supplémentaires -->
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-cogs"></i>
+                                Options
+                            </label>
+                            <div class="checkbox-group-inline">
+                                <label class="checkbox-label-small">
+                                    <input type="checkbox" id="opt-responsive" checked>
+                                    <span>Responsive</span>
+                                </label>
+                                <label class="checkbox-label-small">
+                                    <input type="checkbox" id="opt-seo" checked>
+                                    <span>SEO optimise</span>
+                                </label>
+                                <label class="checkbox-label-small">
+                                    <input type="checkbox" id="opt-form" checked>
+                                    <span>Formulaire contact</span>
+                                </label>
+                                <label class="checkbox-label-small">
+                                    <input type="checkbox" id="opt-analytics">
+                                    <span>Google Analytics</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" id="btn-cancel-site-gen">Annuler</button>
+                    <button class="btn btn-primary" id="btn-generate-site-prompt">
+                        <i class="fas fa-copy"></i>
+                        Copier le prompt
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
